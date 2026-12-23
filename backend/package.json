@@ -1,0 +1,42 @@
+{
+  "name": "peopleflow-backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "reset-admin": "node scripts/resetAdminPassword.js",
+    "logins": "node scripts/ensureLogins.js",
+    "add-employee": "node scripts/addEmployee.js",
+    "show-logins": "node scripts/showLogins.js",
+    "clean-data": "node scripts/cleanData.js",
+    "test": "node --test test/*.test.js",
+    "format": "prettier --write \"**/*.js\" --ignore-path .gitignore",
+    "backup": "bash scripts/backup.sh",
+    "restore": "bash scripts/restore.sh"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/s3-request-presigner": "^3.750.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.0",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.16",
+    "pdfkit": "^0.15.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7",
+    "prettier": "^3.4.2"
+  }
+}
