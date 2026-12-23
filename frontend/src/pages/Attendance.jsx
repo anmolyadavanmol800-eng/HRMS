@@ -237,8 +237,8 @@ export default function Attendance({ role }) {
   const [deleteOpen, setDeleteOpen] = useState(false);
 
   const loadMine = () => {
-    api.get('/attendance/mine').then((res) => setMine(res.data)).catch(() => {});
-    api.get('/attendance/calendar', { params: { month, year } }).then((res) => setCalendar(res.data)).catch(() => {});
+    api.get('/attendance/mine').then((res) => setMine(res.data)).catch(() => { });
+    api.get('/attendance/calendar', { params: { month, year } }).then((res) => setCalendar(res.data)).catch(() => { });
   };
   const loadTeam = () => {
     if (!isTeam) return;
@@ -400,9 +400,9 @@ export default function Attendance({ role }) {
             let cls = '';
             let label = '';
             if (record) {
-              const st = record.status === 'PENDING' ? 'PRESENT' : record.status;
+              const st = record.status;
               cls = st.toLowerCase();
-              label = st === 'HALF_DAY' ? 'Half day' : st === 'ABSENT' ? 'Absent' : 'Present';
+              label = st === 'HALF_DAY' ? 'Half day' : st === 'ABSENT' ? 'Absent' : st === 'PENDING' ? 'Pending' : 'Present';
             } else if (offDays.has(key)) {
               cls = 'off';
               label = 'Week off';

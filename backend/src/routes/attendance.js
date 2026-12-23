@@ -78,7 +78,7 @@ router.post(
             checkIn: now,
             checkInLocation: { lat, lng, distance: Math.round(fence.distance) },
             selfie: selfieRef,
-            status: 'PRESENT', // present the moment they check in; check-out can still turn a very short day into a half day
+            status: 'PENDING', // stays Pending all day; Present / Half day is decided at check-out check-out 
             lateMinutes: computeLateMinutes(now, s.shiftStart, s.lateGraceMinutes),
           },
         },
