@@ -21,6 +21,10 @@ const userSchema = new Schema(
     approvalStatus: { type: String, enum: ['PENDING', 'APPROVED', 'REJECTED'], default: 'APPROVED' },
     approvedBy: ref('User'),
     approvedAt: Date,
+    // leaving the company (resignation / termination): the login works until the last working day (YYYY-MM-DD)
+    exitDate: String,
+    exitType: { type: String, enum: ['RESIGNED', 'TERMINATED'] },
+    exitReason: String,
 
     // pay
     monthlySalary: money,
@@ -213,6 +217,29 @@ const auditSchema = new Schema(
   { timestamps: true },
 );
 auditSchema.index({ createdAt: -1 });
+const hrCaseSchema = new Schema(
+  {
+    type: { type: String, enum: ['RESIGNATION', 'TERMINATION', 'ZTP', 'PIP'], required: true },
+    employee: ref('User', { required: true }),
+    raisedBy: ref('User'),
+    status: { type: String, required: true },
+    reason: String,
+    category: String,
+    severity: { type: String, enum: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] },
+    incidentDate: String,
+    goals: String,
+    startDate: String,
+    endDate: String,
+    lastWorkingDay: String,
+    decidedBy: ref('User'),
+    decidedAt: Date,
+    decisionNote: String,
+    notes: [{ by: ref('User'), at: Date, text: String }],
+  },
+  { timestamps: true },
+);
+hrCaseSchema.index({ employee: 1, type: 1, createdAt: -1 });
+hrCaseSchema.index({ type: 1, status: 1 });
 
 const counterSchema = new Schema({ key: { type: String, unique: true }, seq: { type: Number, default: 0 } });
 
@@ -229,6 +256,7 @@ const storedFileSchema = new Schema({ data: { type: Buffer, required: true }, co
 export const StoredFile = model('StoredFile', storedFileSchema);
 export const Setting = model('Setting', settingSchema);
 export const AuditLog = model('AuditLog', auditSchema);
+export const HrCase = model('HrCase', hrCaseSchema);
 export const Counter = model('Counter', counterSchema);
 
 /** Atomic increasing number, used for invoice / quotation / employee numbers. */

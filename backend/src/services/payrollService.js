@@ -46,6 +46,7 @@ async function monthContext(users, month, year) {
       settings,
       joiningDate: user.joiningDate ? user.joiningDate.toISOString().slice(0, 10) : null,
       attendanceExempt: user.role === 'SUPER_ADMIN',
+      exitDate: user.exitDate || null,
     });
   return { start, end, today, weekConfig, compute };
 }
@@ -80,7 +81,8 @@ function lastDayBefore(dateStr) {
  * (approval, slip release and payment status are reset; earlier payment history stays on record).
  */
 export async function generatePayroll(month, year) {
-  const users = await User.find({ active: true, monthlySalary: { $gt: 0 } });
+  const { start: monthStart } = monthRange(year, month);
+  const users = await User.find({ monthlySalary: { $gt: 0 }, $or: [{ active: true }, { exitDate: { $gte: monthStart } }] });
   const ctx = await monthContext(users, month, year);
   const existingRows = await Payroll.find({ employee: { $in: users.map((u) => u._id) }, month, year });
   const existingBy = new Map(existingRows.map((p) => [String(p.employee), p]));

@@ -26,9 +26,9 @@ export const hoursMinutes = (mins) => `${Math.floor((mins || 0) / 60)}h ${(mins 
 export const titleCase = (s) => String(s || '').replace(/_/g, ' ').toLowerCase().replace(/^\w|\s\w/g, (c) => c.toUpperCase());
 
 export function statusTone(status) {
-  if (['PRESENT', 'APPROVED', 'PAID', 'DONE', 'CONVERTED', 'RECOMMENDED', 'NOT_REQUIRED'].includes(status)) return 'good';
-  if (['ABSENT', 'REJECTED', 'LOST', 'ON_HOLD', 'OVERDUE'].includes(status)) return 'bad';
-  if (['HALF_DAY', 'PENDING', 'UNPAID', 'IN_PROGRESS', 'PARTIAL'].includes(status)) return 'warn';
+  if (['PRESENT', 'APPROVED', 'PAID', 'DONE', 'CONVERTED', 'RECOMMENDED', 'NOT_REQUIRED', 'PASSED'].includes(status)) return 'good';
+  if (['ABSENT', 'REJECTED', 'LOST', 'ON_HOLD', 'OVERDUE', 'FAILED', 'TERMINATED', 'COMPLETED'].includes(status)) return 'bad';
+  if (['HALF_DAY', 'PENDING', 'UNPAID', 'IN_PROGRESS', 'PARTIAL', 'OPEN', 'ACTIVE', 'WARNED'].includes(status)) return 'warn';
   return 'info';
 }
 

@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { User } from './models.js';
+import { hasLeft } from './utils/exit.js';
 
 /** Verifies the Bearer token and loads req.user. */
 export async function protect(req, res, next) {
@@ -16,8 +17,7 @@ export async function protect(req, res, next) {
     }
 
     const user = await User.findById(decoded.id);
-    if (!user || !user.active) return res.status(401).json({ message: 'Account unavailable' });
-
+    if (!user || !user.active || hasLeft(user)) return res.status(401).json({ message: 'Account unavailable' });
     // Tokens issued before the last password change are no longer valid.
     if (user.passwordChangedAt && decoded.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)) {
       return res.status(401).json({ message: 'Session expired. Please sign in again.' });

@@ -7,6 +7,7 @@ import { User, PasswordReset, nextSequence } from '../models.js';
 import { needsSetup, realAdminFilter, PLACEHOLDER_ADMIN } from '../services/setup.js';
 import { protect, asyncHandler } from '../middleware.js';
 import { HttpError, bad, isEmail, passwordProblem, str } from '../utils/validate.js';
+import { hasLeft } from '../utils/exit.js';
 import { audit } from '../utils/audit.js';
 
 const router = Router();
@@ -49,7 +50,7 @@ router.post(
     if (passwordOk && user.approvalStatus === 'REJECTED') {
       return res.status(403).json({ message: 'Your registration was not approved. Please contact HR.' });
     }
-    const valid = passwordOk && user.active;
+    const valid = passwordOk && user.active && !hasLeft(user);
     if (!valid) {
       if (user) {
         const failed = (user.failedLogins || 0) + 1;

@@ -18,6 +18,7 @@ import payrollRoutes from './src/routes/payroll.js';
 import crmRoutes from './src/routes/crm.js';
 import settingsRoutes from './src/routes/settings.js';
 import moduleRoutes from './src/routes/modules.js';
+import hrCaseRoutes from './src/routes/hrcases.js';
 import dashboardRoutes from './src/routes/dashboard.js';
 import { startScheduler } from './src/scheduler.js';
 
@@ -109,6 +110,7 @@ app.use('/api/payroll', payrollRoutes);
 app.use('/api/crm', crmRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/modules', moduleRoutes);
+app.use('/api/hr-cases', hrCaseRoutes);
 app.use('/api', (req, res) => res.status(404).json({ message: 'API route not found' }));
 
 // Optionally serve the built frontend (single-server deployments only; with Render + Vercel this folder does not exist).

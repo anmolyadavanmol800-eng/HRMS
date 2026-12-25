@@ -45,6 +45,7 @@ export function computePayroll({
   settings = {},
   joiningDate = null,
   attendanceExempt = false,
+  exitDate = null,
 }) {
   const { start, days } = monthRange(year, month);
   const prefix = start.slice(0, 8);
@@ -75,6 +76,7 @@ export function computePayroll({
   for (const day of workingDates) {
     if (day >= today) continue; // never charge today or future days
     if (joiningDate && day < joiningDate) continue; // not employed yet
+    if (exitDate && day > exitDate) continue; // already left: nothing is counted after the last working day
     const leave = leaveByDate.get(day);
     if (leave === 'PAID') {
       paidLeaveDays++;

@@ -1,6 +1,6 @@
 import cron from 'node-cron';
-import { Setting } from './models.js';
-import { hhmmToMinutes, istParts } from './utils/dates.js';
+import { Setting, User } from './models.js';
+import { hhmmToMinutes, istParts, localDate } from './utils/dates.js';
 import { getSettings, setSettingValue } from './services/settings.js';
 import { markAbsentees } from './services/absent.js';
 
@@ -22,6 +22,11 @@ async function autoMarkAbsent() {
   await setSettingValue('autoAbsentLastRun', now.date); // only after success, so a failed run is retried on the next minute
   if (result.count) console.log(`[scheduler] marked ${result.count} people absent for ${now.date}`);
 }
+/** People whose last working day has passed are made inactive (they can no longer sign in anyway). */
+async function deactivateLeavers() {
+  const r = await User.updateMany({ active: true, exitDate: { $lt: localDate() } }, { $set: { active: false } });
+  if (r.modifiedCount) console.log(`[scheduler] switched off ${r.modifiedCount} account(s) after their last working day`);
+}
 
 const safely = (name, fn) => async () => {
   try {
@@ -34,4 +39,5 @@ const safely = (name, fn) => async () => {
 export function startScheduler() {
   const options = { timezone: 'Asia/Kolkata' };
   cron.schedule('* * * * *', safely('auto absent', autoMarkAbsent), options);
+  cron.schedule('15 * * * *', safely('deactivate leavers', deactivateLeavers), options);
 }
