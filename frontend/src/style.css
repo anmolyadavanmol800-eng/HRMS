@@ -1909,3 +1909,161 @@ img {
     border-color: #b91c1c;
     color: #fff
 }
+
+/* ===== NEW YEAR (temporary) ===== */
+.ny-wrap {
+    position: relative
+}
+
+.ny-lights {
+    position: absolute;
+    top: -6px;
+    left: 0;
+    right: 0;
+    height: 64px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5
+}
+
+.ny-lights ul {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    width: calc(100% + 80px);
+    margin-left: -40px;
+    white-space: nowrap
+}
+
+.ny-lights li {
+    position: relative;
+    flex: none;
+    list-style: none;
+    width: 11px;
+    height: 26px;
+    margin: 16px 15px 0;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 4px 22px 4px var(--c);
+    animation: nyflash 1.4s ease-in-out infinite alternate
+}
+
+.ny-lights li:nth-child(5n+1) {
+    --c: #ffc933;
+    animation-delay: 0s
+}
+
+.ny-lights li:nth-child(5n+2) {
+    --c: #ff4d6d;
+    animation-delay: .35s
+}
+
+.ny-lights li:nth-child(5n+3) {
+    --c: #35d07f;
+    animation-delay: .7s
+}
+
+.ny-lights li:nth-child(5n+4) {
+    --c: #38b6ff;
+    animation-delay: .2s
+}
+
+.ny-lights li:nth-child(5n) {
+    --c: #c77dff;
+    animation-delay: .55s
+}
+
+.ny-lights li::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 1px;
+    width: 9px;
+    height: 8px;
+    background: #3b3b3b;
+    border-radius: 3px
+}
+
+.ny-lights li::after {
+    content: '';
+    position: absolute;
+    top: -17px;
+    left: 6px;
+    width: 41px;
+    height: 20px;
+    border-bottom: 2px solid #3b3b3b;
+    border-radius: 50%
+}
+
+@keyframes nyflash {
+    0% {
+        opacity: .35;
+        transform: scale(.92)
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+.ny-banner {
+    position: relative;
+    z-index: 4;
+    margin: 44px 0 14px;
+    text-align: center;
+    padding: 14px 12px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 201, 51, .18), rgba(255, 77, 109, .12) 50%, rgba(56, 182, 255, .14));
+    border: 1px solid rgba(229, 167, 0, .35)
+}
+
+.ny-banner b {
+    display: block;
+    font-size: 26px;
+    letter-spacing: .5px;
+    background: linear-gradient(90deg, #e5a700, #ff4d6d, #c77dff, #38b6ff, #e5a700);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: nyshine 5s linear infinite
+}
+
+.ny-banner span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: #657188
+}
+
+.dark .ny-banner span {
+    color: #a9b4c9
+}
+
+@keyframes nyshine {
+    to {
+        background-position: 250% 0
+    }
+}
+
+@media(max-width:600px) {
+    .ny-banner b {
+        font-size: 20px
+    }
+
+    .ny-lights li {
+        margin: 16px 11px 0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .ny-lights li,
+    .ny-banner b {
+        animation: none
+    }
+}
+
+/* ===== END NEW YEAR ===== */

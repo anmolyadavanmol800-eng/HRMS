@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Users, MapPin, Target, Clock, CheckCircle2, CalendarDays, Wallet, TrendingUp } from 'lucide-react';
 import api from '../api';
+import NewYearLights from '../components/NewYearLights';
 import { Heading, Stat, Badge, Empty } from '../components/ui';
 import { fmtDate, fmtTime, money } from '../lib/format';
 
@@ -48,6 +49,7 @@ export default function Dashboard({ user, role }) {
 
   return (
     <div className="dashboard-wm">
+      <NewYearLights />
       <Heading title={`Good ${greeting()}, ${user?.name?.split(' ')[0] || 'there'}`} sub="Here is what is happening in your workspace today." />
       {failed && <div className="error">Could not load the dashboard. Check that the backend is running.</div>}
 
@@ -59,30 +61,36 @@ export default function Dashboard({ user, role }) {
         </div>
       )}
 
-      {!isStaff && data && (
-        <div className="stats-grid">
-          <Stat title="Present this month" value={data.me.presentDaysThisMonth} sub="Full days" Icon={CheckCircle2} tone="green" to="/attendance" />
-          <Stat title="Late this month" value={data.me.lateDaysThisMonth} sub="Days" Icon={Clock} tone="orange" to="/attendance" />
-        </div>
-      )}
-
-      {isStaff && approvals && (
-        <div className="card panel" style={{ marginBottom: 18 }}>
-          <div className="panel-head"><div><h3>Waiting for your approval</h3><p className="muted">Click an item to review it</p></div></div>
-          <div className="module-grid approvals">
-            <NavLink to="/leave" className="module"><b>{approvals.leaves}</b><small>Leave requests</small></NavLink>
-            <NavLink to="/attendance" className="module"><b>{approvals.corrections}</b><small>Attendance corrections</small></NavLink>
-            {role === 'SUPER_ADMIN' && <NavLink to="/payroll" className="module"><b>{approvals.payroll}</b><small>Payroll reviews</small></NavLink>}
+      {
+        !isStaff && data && (
+          <div className="stats-grid">
+            <Stat title="Present this month" value={data.me.presentDaysThisMonth} sub="Full days" Icon={CheckCircle2} tone="green" to="/attendance" />
+            <Stat title="Late this month" value={data.me.lateDaysThisMonth} sub="Days" Icon={Clock} tone="orange" to="/attendance" />
           </div>
-        </div>
-      )}
+        )
+      }
+
+      {
+        isStaff && approvals && (
+          <div className="card panel" style={{ marginBottom: 18 }}>
+            <div className="panel-head"><div><h3>Waiting for your approval</h3><p className="muted">Click an item to review it</p></div></div>
+            <div className="module-grid approvals">
+              <NavLink to="/leave" className="module"><b>{approvals.leaves}</b><small>Leave requests</small></NavLink>
+              <NavLink to="/attendance" className="module"><b>{approvals.corrections}</b><small>Attendance corrections</small></NavLink>
+              {role === 'SUPER_ADMIN' && <NavLink to="/payroll" className="module"><b>{approvals.payroll}</b><small>Payroll reviews</small></NavLink>}
+            </div>
+          </div>
+        )
+      }
 
       {/* CEO / Co-Founder do not punch attendance, so they have no "My day" card */}
-      {role !== 'SUPER_ADMIN' && (
-        <div className="content-grid">
-          {data && <TodayCard me={data.me} shift={data.shift} />}
-        </div>
-      )}
-    </div>
+      {
+        role !== 'SUPER_ADMIN' && (
+          <div className="content-grid">
+            {data && <TodayCard me={data.me} shift={data.shift} />}
+          </div>
+        )
+      }
+    </div >
   );
 }
