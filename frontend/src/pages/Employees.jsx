@@ -35,6 +35,7 @@ function EmployeeForm({ initial, managers, role, editing, onSubmit, onCancel }) 
     { value: 'TL', label: 'TL (Team Leader)' },
     { value: 'MANAGER', label: 'Manager' },
     { value: 'HR_ADMIN', label: 'HR / Admin' },
+    ...(isSA ? [{ value: 'SUPER_ADMIN', label: 'CEO / Co-Founder (full access)' }] : []),
   ];
 
   return (
@@ -56,8 +57,10 @@ function EmployeeForm({ initial, managers, role, editing, onSubmit, onCancel }) 
       {true && (
         <SelectField label="Role" value={kind} onChange={pickKind} options={roleOptions} />
       )}
+      {kind === 'SUPER_ADMIN' && <small className="muted" style={{ gridColumn: '1 / -1' }}>This person will get FULL access to the whole panel: all employees, salary, payroll, settings and CEO / Co-Founder controls.</small>}
+
       {isSA && <>
-      <Field label="Monthly salary (₹)" type="number" min="0" value={form.monthlySalary} onChange={set('monthlySalary')} />
+        <Field label="Monthly salary (₹)" type="number" min="0" value={form.monthlySalary} onChange={set('monthlySalary')} />
       </>}
       <div className="modal-actions" style={{ gridColumn: '1 / -1' }}>
         <button type="button" className="secondary" onClick={onCancel}>Cancel</button>
@@ -214,7 +217,7 @@ export default function Employees({ role }) {
     return () => clearTimeout(timer);
   }, [query]);
 
-  const loadPending = () => api.get('/employees/pending').then((res) => setPending(res.data)).catch(() => {});
+  const loadPending = () => api.get('/employees/pending').then((res) => setPending(res.data)).catch(() => { });
   useEffect(() => { loadPending(); }, []);
 
   async function approve(person) {
@@ -254,7 +257,7 @@ export default function Employees({ role }) {
   }
 
   useEffect(() => {
-    if (canManage) api.get('/employees/managers').then((res) => setManagers(res.data)).catch(() => {});
+    if (canManage) api.get('/employees/managers').then((res) => setManagers(res.data)).catch(() => { });
   }, [canManage]);
 
   const toPayload = (f) => ({
@@ -400,9 +403,9 @@ export default function Employees({ role }) {
                         <>
                           {role === 'SUPER_ADMIN' && <><button className="tiny-btn" onClick={() => setModal({ type: 'salary', employee: p })}>Salary</button>{' '}</>}
                           {canManage && <>
-                          <button className="tiny-btn" onClick={() => setModal({ type: 'edit', employee: p })}>Edit</button>{' '}
-                          <button className="tiny-btn" onClick={() => resetPassword(p)}>Reset password</button>{' '}
-                          {(role === 'SUPER_ADMIN' || p.role === 'EMPLOYEE') && <button className="tiny-btn danger" onClick={() => deletePerson(p)}>Delete</button>}
+                            <button className="tiny-btn" onClick={() => setModal({ type: 'edit', employee: p })}>Edit</button>{' '}
+                            <button className="tiny-btn" onClick={() => resetPassword(p)}>Reset password</button>{' '}
+                            {(role === 'SUPER_ADMIN' || p.role === 'EMPLOYEE') && <button className="tiny-btn danger" onClick={() => deletePerson(p)}>Delete</button>}
                           </>}
                         </>
                       )}

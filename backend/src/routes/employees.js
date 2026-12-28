@@ -32,7 +32,11 @@ router.use((req, res, next) => {
   next();
 });
 
-const CREATABLE_ROLES = ['EMPLOYEE', 'MANAGER', 'HR_ADMIN'];
+// SUPER_ADMIN (CEO / Co-Founder, full access) can be given only by a CEO / Co-Founder.
+const CREATABLE_ROLES = ['EMPLOYEE', 'MANAGER', 'HR_ADMIN', 'SUPER_ADMIN'];
+const assertCanGrant = (actor, role) => {
+  if (role === 'SUPER_ADMIN' && actor.role !== 'SUPER_ADMIN') throw new HttpError(403, 'Only the CEO / Co-Founder can give CEO / Co-Founder access');
+};
 const BCRYPT_ROUNDS = Number(process.env.BCRYPT_ROUNDS || 12);
 const MAX_IMPORT_ROWS = 200;
 
@@ -107,6 +111,7 @@ function checkRoleChange(actor, target, requested) {
   if (target.role === 'SUPER_ADMIN') throw bad('The CEO / Co-Founder role cannot be changed');
   if (String(target._id) === String(actor._id)) throw bad('You cannot change your own role');
   if (!CREATABLE_ROLES.includes(role)) throw bad('Invalid role');
+  assertCanGrant(actor, role);
   return role;
 }
 
@@ -120,6 +125,7 @@ async function afterRoleChange(target, oldRole) {
 async function createUser(actor, input, { rounds = BCRYPT_ROUNDS } = {}) {
   const role = input.role || 'EMPLOYEE';
   if (!CREATABLE_ROLES.includes(role)) throw bad('Invalid role');
+  assertCanGrant(actor, role);
 
   const email = str(input.email, { max: 150, required: true, label: 'Email' }).toLowerCase();
   if (!isEmail(email)) throw bad('Enter a valid email address');
