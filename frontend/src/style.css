@@ -2487,3 +2487,108 @@ img {
 }
 
 /* ===== END TARGETS: TOP 3 + TEAM ===== */
+/* ===== DASHBOARD TOP ===== */
+.tg-podium {
+    margin-bottom: 20px
+}
+
+.tg-pods {
+    padding-top: 60px;
+    gap: clamp(18px, 7vw, 90px)
+}
+
+.tg-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    align-items: start
+}
+
+.tg-pace {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #b07d00;
+    background: rgba(245, 201, 58, .16);
+    border-radius: 9px;
+    padding: 7px 10px
+}
+
+.dark .tg-pace {
+    color: #ffc933
+}
+
+.stats-grid .stat {
+    position: relative;
+    overflow: hidden
+}
+
+.stats-grid .stat::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: #e5a700
+}
+
+.stats-grid .stat:has(.stat-icon.green)::before {
+    background: #22c55e
+}
+
+.stats-grid .stat:has(.stat-icon.orange)::before {
+    background: #fb923c
+}
+
+.stats-grid .stat:has(.stat-icon.purple)::before {
+    background: #a855f7
+}
+
+.stats-grid .stat .stat-value {
+    font-size: 30px
+}
+
+.tg-pod {
+    flex: none
+}
+
+.tg-ring {
+    flex: none
+}
+
+.tg-avatar {
+    aspect-ratio: 1/1
+}
+
+@media(max-width:600px) {
+    .stats-grid .stat .stat-value {
+        font-size: 24px
+    }
+
+    .tg-pods {
+        padding-top: 56px;
+        gap: 14px
+    }
+
+    .tg-pod.rank1 .tg-avatar {
+        width: 112px !important;
+        height: 112px !important;
+        font-size: 46px !important
+    }
+
+    .tg-pod.rank2 .tg-avatar,
+    .tg-pod.rank3 .tg-avatar {
+        width: 70px !important;
+        height: 70px !important;
+        font-size: 28px !important
+    }
+}
+
+/* New Year banner: keep the bulbs above the text (temporary, can go with the New Year block) */
+.ny-wrap {
+    padding-top: 46px
+}
+
+.ny-banner {
+    margin: 0 0 14px
+}
+
+/* ===== END DASHBOARD TOP ===== */

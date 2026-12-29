@@ -64,7 +64,7 @@ export default function Targets() {
         try {
             const { data: d } = await api.get('/targets/manage', { params: { month } });
             setData(d);
-            setCompany(String(d.company.target || ''));
+            setCompany(String(d.company?.target || ''));
             setError('');
         } catch (err) {
             setError(errMsg(err));
@@ -90,9 +90,11 @@ export default function Targets() {
             <Heading title="Targets" sub="Set targets and enter what each person has achieved. Only you (CEO / HR) see everyone's numbers here; employees see just the top 3 photos on the dashboard. CEO, Co-Founder and HR are not part of the ranking." />
             <div className="card form-grid tg-month">
                 <label>Month<input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} /></label>
-                <label>Company target (₹)<input type="number" min="0" inputMode="numeric" placeholder="e.g. 5000000" value={company} onChange={(e) => setCompany(e.target.value)} /></label>
-                <button className="primary" onClick={saveCompany}>Save company target</button>
-                {data && <small className="muted" style={{ gridColumn: '1 / -1' }}>Company achieved so far (sum of everyone below): <b>{money(total)}</b></small>}
+                {data?.company && <>
+                    <label>Company target (₹)<input type="number" min="0" inputMode="numeric" placeholder="e.g. 5000000" value={company} onChange={(e) => setCompany(e.target.value)} /></label>
+                    <button className="primary" onClick={saveCompany}>Save company target</button>
+                    <small className="muted" style={{ gridColumn: '1 / -1' }}>Company achieved so far (sum of everyone below): <b>{money(total)}</b></small>
+                </>}
             </div>
             {error && <div className="error">{error}</div>}
             <div className="card table-card">

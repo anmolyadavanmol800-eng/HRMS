@@ -9,6 +9,7 @@ const router = Router();
 router.use(protect);
 
 const MANAGERS = ['SUPER_ADMIN', 'HR_ADMIN']; // set targets, numbers and photos for others; see the full ranking
+const OWNERS = ['SUPER_ADMIN']; // only the CEO / Co-Founder see and set the company target
 const RANKED = ['EMPLOYEE', 'MANAGER']; // employees and TLs / Managers have targets. CEO, Co-Founder and HR are not part of it.
 const MAX_PHOTO_CHARS = 200 * 1024; // the browser shrinks photos to ~160px, so real ones are about 10 KB
 const PERSON = 'name photo designation role active';
@@ -40,8 +41,9 @@ const sumOf = (list) => {
 
 /**
  * What the dashboard shows.
- * Everyone: company target, own target, and the PHOTOS of the top 3 (no names, no amounts of other people).
- * CEO / HR: also the full ranking with names and amounts.
+ * Everyone: own target and the PHOTOS of the top 3 (no names, no amounts of other people).
+ * CEO / Co-Founder only: the company target.
+ * CEO / HR: top-3 names too (the full ranking is on the Targets page).
  * TL / Manager: also their own team (members' numbers + personal + team total).
  */
 router.get(
@@ -86,7 +88,7 @@ router.get(
 
         res.json({
             month,
-            company: { target: companyTarget, achieved, percent: pct(achieved, companyTarget), set: Boolean(company) },
+            company: OWNERS.includes(req.user.role) ? { target: companyTarget, achieved, percent: pct(achieved, companyTarget), set: Boolean(company) } : null,
             me: mineRow && { target: mineRow.target, achieved: mineRow.achieved, percent: mineRow.percent, rank: mineRow.rank, of: board.length },
             podium,
             team,
@@ -121,13 +123,13 @@ router.get(
             }
             return out;
         });
-        res.json({ month, company: { target: company?.target || 0 }, people });
+        res.json({ month, company: OWNERS.includes(req.user.role) ? { target: company?.target || 0 } : null, people });
     }),
 );
 
 router.put(
     '/company',
-    allow(...MANAGERS),
+    allow(...OWNERS),
     asyncHandler(async (req, res) => {
         const month = monthOf(req.body.month);
         const target = amount(req.body.target, 'Company target');
