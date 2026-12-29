@@ -25,6 +25,7 @@ const userSchema = new Schema(
     exitDate: String,
     exitType: { type: String, enum: ['RESIGNED', 'TERMINATED'] },
     exitReason: String,
+    photo: { type: String, select: false },
 
     // pay
     monthlySalary: money,
@@ -240,6 +241,17 @@ const hrCaseSchema = new Schema(
 );
 hrCaseSchema.index({ employee: 1, type: 1, createdAt: -1 });
 hrCaseSchema.index({ type: 1, status: 1 });
+const targetSchema = new Schema(
+  {
+    month: { type: String, required: true, index: true },
+    employee: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+    target: { type: Number, default: 0, min: 0 },
+    achieved: { type: Number, default: 0, min: 0 },
+    updatedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+  },
+  { timestamps: true },
+);
+targetSchema.index({ month: 1, employee: 1 }, { unique: true });
 
 const counterSchema = new Schema({ key: { type: String, unique: true }, seq: { type: Number, default: 0 } });
 
@@ -257,6 +269,7 @@ export const StoredFile = model('StoredFile', storedFileSchema);
 export const Setting = model('Setting', settingSchema);
 export const AuditLog = model('AuditLog', auditSchema);
 export const HrCase = model('HrCase', hrCaseSchema);
+export const Target = model('Target', targetSchema);
 export const Counter = model('Counter', counterSchema);
 
 /** Atomic increasing number, used for invoice / quotation / employee numbers. */

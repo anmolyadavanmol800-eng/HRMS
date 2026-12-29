@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Users, MapPin, Wallet, Target, Settings as SettingsIcon, LogOut, Sun, Moon, Menu, X,
-  CalendarDays, ShieldCheck, KeyRound, UserMinus,
+  CalendarDays, ShieldCheck, KeyRound, UserMinus, Trophy,
 } from 'lucide-react';
 import api from './api';
 import Login, { ResetPassword, ForcePasswordChange } from './pages/Login';
@@ -13,6 +13,7 @@ import Attendance from './pages/Attendance';
 import Payroll from './pages/Payroll';
 import Leads from './pages/Leads';
 import HrCases from './pages/HrCases';
+import Targets from './pages/Targets';
 import { LeavePage } from './pages/Modules';
 import Audit from './pages/Audit';
 import SettingsPage from './pages/Settings';
@@ -30,6 +31,7 @@ const LINKS = [
   { name: 'Employees', path: '/employees', Icon: Users, roles: STAFF },
   { name: 'CRM Leads', path: '/leads', Icon: Target, roles: ALL },
   { name: 'Exit & discipline', path: '/hr-cases', Icon: UserMinus, roles: ALL },
+  { name: 'Targets', path: '/targets', Icon: Trophy, roles: ADMIN },
   { name: 'Audit log', path: '/audit', Icon: ShieldCheck, roles: ADMIN },
   { name: 'Settings', path: '/settings', Icon: SettingsIcon, roles: ADMIN },
   { name: 'My profile', path: '/profile', Icon: KeyRound, roles: ALL },
@@ -172,6 +174,7 @@ export default function App() {
             <Route path="/payroll" element={<Payroll role={role} />} />
             <Route path="/employees" element={STAFF.includes(role) ? <Employees role={role} /> : <Navigate to="/" replace />} />
             <Route path="/leads" element={<Leads role={role} />} />
+            <Route path="/targets" element={ADMIN.includes(role) ? <Targets /> : <Navigate to="/" replace />} />
             <Route path="/hr-cases" element={<HrCases role={role} />} />
             <Route path="/audit" element={ADMIN.includes(role) ? <Audit /> : <Navigate to="/" replace />} />
             <Route path="/settings" element={ADMIN.includes(role) ? <SettingsPage /> : <Navigate to="/" replace />} />

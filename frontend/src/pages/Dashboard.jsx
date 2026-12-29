@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Users, MapPin, Target, Clock, CheckCircle2, CalendarDays, Wallet, TrendingUp } from 'lucide-react';
 import api from '../api';
+import TargetBoard from '../components/TargetBoard';
 import NewYearLights from '../components/NewYearLights';
 import { Heading, Stat, Badge, Empty } from '../components/ui';
 import { fmtDate, fmtTime, money } from '../lib/format';
@@ -52,6 +53,7 @@ export default function Dashboard({ user, role }) {
       <NewYearLights />
       <Heading title={`Good ${greeting()}, ${user?.name?.split(' ')[0] || 'there'}`} sub="Here is what is happening in your workspace today." />
       {failed && <div className="error">Could not load the dashboard. Check that the backend is running.</div>}
+      <TargetBoard />
 
       {isStaff && team && (
         <div className="stats-grid">

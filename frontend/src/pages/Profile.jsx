@@ -1,14 +1,17 @@
 import PasswordInput from '../components/PasswordInput.jsx';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LogOut } from 'lucide-react';
 import api, { errMsg } from '../api';
 import { Heading } from '../components/ui';
 import { useFeedback } from '../components/Feedback';
+import PhotoPicker from '../components/PhotoPicker.jsx';
 
 export default function Profile({ user, onPasswordChanged, onLogout }) {
   const { notify } = useFeedback();
   const [form, setForm] = useState({ currentPassword: '', newPassword: '', confirm: '' });
   const [busy, setBusy] = useState(false);
+  const [photo, setPhoto] = useState('');
+  useEffect(() => { api.get('/targets/photo').then((r) => setPhoto(r.data.photo || '')).catch(() => { }); }, []);
 
   async function submit(e) {
     e.preventDefault();
@@ -33,6 +36,9 @@ export default function Profile({ user, onPasswordChanged, onLogout }) {
         sub="Your account details and password."
         action={onLogout && <button className="primary danger" onClick={onLogout}><LogOut size={16} /> Log out</button>}
       />
+      <PhotoPicker name={user.name} photo={photo}
+        onSave={async (p) => { await api.put('/targets/photo', { photo: p }); setPhoto(p); }}
+        onRemove={async () => { await api.delete('/targets/photo'); setPhoto(''); }} />
       <div className="card panel">
         <div className="info-line"><span>Name</span><b>{user.name}</b></div>
         <div className="info-line"><span>Email</span><b>{user.email}</b></div>

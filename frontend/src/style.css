@@ -2066,4 +2066,261 @@ img {
     }
 }
 
+/* ===== TARGETS & PROFILE PHOTOS ===== */
+.tg-avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+    display: block;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 5px rgba(23, 32, 51, .18)
+}
+
+.tg-avatar-letter {
+    display: grid;
+    place-items: center;
+    background: #fbe9ae;
+    color: #7a5600;
+    font-weight: 800
+}
+
+.tg-photo {
+    display: flex;
+    align-items: center;
+    gap: 14px
+}
+
+.tg-photo.compact {
+    gap: 8px
+}
+
+.tg-photo-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.tg-photo .tiny-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px
+}
+
+.tiny-btn.danger {
+    background: #fee2e2;
+    color: #b91c1c
+}
+
+.tg-wrap {
+    margin: 0 0 22px
+}
+
+.tg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px
+}
+
+.tg-head h3 {
+    margin: 0;
+    font: 800 16px Manrope;
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.tg-head .tiny-btn {
+    text-decoration: none
+}
+
+.tg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 16px;
+    align-items: start
+}
+
+.tg-left {
+    display: grid;
+    gap: 16px
+}
+
+.tg-card {
+    padding: 18px 20px
+}
+
+.tg-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+.tg-big {
+    font: 800 26px Manrope;
+    margin: 8px 0 10px;
+    letter-spacing: -.5px
+}
+
+.tg-big span {
+    font: 600 13px 'DM Sans';
+    color: var(--muted);
+    letter-spacing: 0
+}
+
+.tg-bar {
+    height: 10px;
+    border-radius: 8px;
+    background: #e8ecf3;
+    overflow: hidden
+}
+
+.dark .tg-bar {
+    background: #26334c
+}
+
+.tg-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #f5c93a, var(--brand, #e5a700));
+    transition: width .8s ease
+}
+
+.tg-bar span.done {
+    background: linear-gradient(90deg, #35d07f, #16a34a)
+}
+
+.tg-foot {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 9px
+}
+
+.tg-foot b {
+    color: inherit
+}
+
+.tg-company {
+    background: linear-gradient(135deg, rgba(255, 201, 51, .16), rgba(255, 255, 255, 0) 70%), var(--surface)
+}
+
+.tg-mine {
+    background: linear-gradient(135deg, rgba(56, 182, 255, .13), rgba(255, 255, 255, 0) 70%), var(--surface)
+}
+
+.tg-empty {
+    font-size: 12px;
+    margin: 12px 0 4px
+}
+
+.tg-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    max-height: 430px;
+    overflow: auto;
+    display: grid;
+    gap: 4px
+}
+
+.tg-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 10px;
+    border-radius: 11px
+}
+
+.tg-row.me {
+    background: rgba(245, 201, 58, .18);
+    outline: 1px solid rgba(229, 167, 0, .45)
+}
+
+.tg-rank {
+    width: 30px;
+    text-align: center;
+    font: 800 15px Manrope;
+    flex: none
+}
+
+.tg-info {
+    flex: 1;
+    min-width: 0
+}
+
+.tg-name {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 6px
+}
+
+.tg-name b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.tg-name span {
+    font-weight: 700;
+    white-space: nowrap
+}
+
+.tg-name em {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--muted)
+}
+
+.tg-pct {
+    width: 42px;
+    text-align: right;
+    font-size: 12px;
+    flex: none
+}
+
+.tg-input {
+    width: 130px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: inherit;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font: 12px 'DM Sans'
+}
+
+.tg-month {
+    align-items: end
+}
+
+@media(max-width:900px) {
+    .tg-grid {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:600px) {
+    .tg-big {
+        font-size: 22px
+    }
+
+    .tg-name {
+        flex-direction: column;
+        gap: 1px
+    }
+
+    .tg-input {
+        width: 100px
+    }
+}
+
+/* ===== END TARGETS ===== */
+
 /* ===== END NEW YEAR ===== */
