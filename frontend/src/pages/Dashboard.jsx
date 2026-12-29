@@ -46,7 +46,7 @@ export default function Dashboard({ user, role }) {
   const isStaff = role !== 'EMPLOYEE';
   const team = data?.team;
   const approvals = data?.approvals;
-  const waiting = approvals ? approvals.leaves + approvals.corrections + (role === 'SUPER_ADMIN' ? approvals.payroll : 0) : 0;
+
 
   return (
     <div className="dashboard-wm">
@@ -62,7 +62,7 @@ export default function Dashboard({ user, role }) {
             <Stat title="Present today" value={team.checkedInToday} sub="Checked in today" Icon={CheckCircle2} tone="green" to="/attendance" />
             <Stat title="Late today" value={team.lateToday} sub="After grace period" Icon={Clock} tone="orange" to="/attendance" />
             <Stat title="On leave" value={team.onLeaveToday} sub="Approved leave today" Icon={CalendarDays} tone="purple" to="/leave" />
-            {approvals && <Stat title="Waiting for you" value={waiting} sub="Approvals to review" Icon={Briefcase} tone="blue" to="/leave" />}
+
           </div>
         )}
 

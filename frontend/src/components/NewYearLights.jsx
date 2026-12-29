@@ -13,7 +13,7 @@ export default function NewYearLights() {
             <div className="ny-banner">
                 <b>✨     Happy New Year 2027      ✨</b>
                 <span>Wishing you success, growth and good health — Team Good Credit Finance</span>
-                <span>Vishal yadav</span>
+                <span>Vishal yadav , Sudhanshu Yadav</span>
 
             </div>
         </div>
