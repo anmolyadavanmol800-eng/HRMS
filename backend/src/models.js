@@ -247,6 +247,7 @@ const targetSchema = new Schema(
     employee: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     target: { type: Number, default: 0, min: 0 },
     achieved: { type: Number, default: 0, min: 0 },
+    teamTarget: { type: Number, default: 0, min: 0 },
     updatedBy: { type: Schema.Types.ObjectId, ref: 'User' },
   },
   { timestamps: true },

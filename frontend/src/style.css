@@ -2066,6 +2066,7 @@ img {
     }
 }
 
+/*end new year*/
 /* ===== TARGETS & PROFILE PHOTOS ===== */
 .tg-avatar {
     border-radius: 50%;
@@ -2322,5 +2323,167 @@ img {
 }
 
 /* ===== END TARGETS ===== */
+/* ===== TARGETS: TOP 3 + TEAM ===== */
+.tg-podium {
+    text-align: center;
+    background: linear-gradient(160deg, rgba(255, 201, 51, .2), rgba(255, 255, 255, 0) 65%), var(--surface)
+}
 
-/* ===== END NEW YEAR ===== */
+.tg-podium .tg-label {
+    justify-content: center
+}
+
+.tg-pods {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(10px, 4vw, 34px);
+    padding: 52px 0 6px
+}
+
+.tg-pod {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px
+}
+
+.tg-ring {
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(#f5c93a, #ff9f1c, #f5c93a);
+    line-height: 0
+}
+
+.tg-pod.rank2 .tg-ring {
+    background: conic-gradient(#cfd6e2, #9aa6b8, #cfd6e2)
+}
+
+.tg-pod.rank3 .tg-ring {
+    background: conic-gradient(#e0a878, #b9733a, #e0a878)
+}
+
+.tg-pod.rank1 .tg-ring {
+    padding: 6px;
+    box-shadow: 0 8px 30px rgba(229, 167, 0, .45)
+}
+
+.tg-ring .tg-avatar {
+    border: 3px solid #fff;
+    box-shadow: none
+}
+
+.tg-crown {
+    position: absolute;
+    top: -30px;
+    font-size: 30px;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+    animation: tgfloat 2.4s ease-in-out infinite
+}
+
+.tg-medal {
+    font-size: 22px;
+    line-height: 1
+}
+
+.tg-pod.rank1 .tg-medal {
+    font-size: 30px
+}
+
+.tg-pod.me .tg-ring {
+    outline: 3px solid #35d07f;
+    outline-offset: 2px
+}
+
+.tg-podname {
+    font-weight: 700;
+    font-size: 11px
+}
+
+.tg-topper {
+    margin: 12px 0 2px;
+    font: 800 13px Manrope;
+    color: #b07d00
+}
+
+.dark .tg-topper {
+    color: #ffc933
+}
+
+@keyframes tgfloat {
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-5px)
+    }
+}
+
+.tg-team {
+    background: linear-gradient(135deg, rgba(199, 125, 255, .14), rgba(255, 255, 255, 0) 70%), var(--surface)
+}
+
+.tg-members {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 7px
+}
+
+.tg-members li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 7px
+}
+
+.tg-members li>span:not(.tg-avatar) {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.tg-members b {
+    white-space: nowrap
+}
+
+.tg-members em {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--muted)
+}
+
+.tg-teambox {
+    margin-top: 9px;
+    display: grid;
+    gap: 5px
+}
+
+.tg-teambox label {
+    display: grid;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted)
+}
+
+.tg-right {
+    min-width: 0
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .tg-crown {
+        animation: none
+    }
+}
+
+/* ===== END TARGETS: TOP 3 + TEAM ===== */

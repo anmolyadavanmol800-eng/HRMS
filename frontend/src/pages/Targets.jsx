@@ -9,14 +9,16 @@ function Row({ person, month, onChanged }) {
     const { notify } = useFeedback();
     const [target, setTarget] = useState(String(person.target || ''));
     const [achieved, setAchieved] = useState(String(person.achieved || ''));
+    const [teamTarget, setTeamTarget] = useState(String(person.teamTarget || ''));
+    const isTL = person.role === 'MANAGER';
     const [busy, setBusy] = useState(false);
     const [photo, setPhoto] = useState(person.photo || '');
-    const dirty = Number(target || 0) !== person.target || Number(achieved || 0) !== person.achieved;
+    const dirty = Number(target || 0) !== person.target || Number(achieved || 0) !== person.achieved || (isTL && Number(teamTarget || 0) !== (person.teamTarget || 0));
 
     async function save() {
         setBusy(true);
         try {
-            await api.put(`/targets/person/${person._id}`, { month, target: Number(target || 0), achieved: Number(achieved || 0) });
+            await api.put(`/targets/person/${person._id}`, { month, target: Number(target || 0), achieved: Number(achieved || 0), ...(isTL ? { teamTarget: Number(teamTarget || 0) } : {}) });
             notify.success(`${person.name} saved`);
             onChanged();
         } catch (err) {
@@ -33,7 +35,16 @@ function Row({ person, month, onChanged }) {
                     onSave={async (p) => { await api.put(`/targets/photo/${person._id}`, { photo: p }); setPhoto(p); }}
                     onRemove={async () => { await api.delete(`/targets/photo/${person._id}`); setPhoto(''); }} />
             </td>
-            <td><b>{person.name}</b><small>{person.designation || person.role.replace('_', ' ')}</small></td>
+            <td>{person.rank ? <b>#{person.rank}</b> : '—'}</td>
+            <td>
+                <b>{person.name}</b><small>{isTL ? 'TL / Manager' : person.designation || 'Employee'}</small>
+                {isTL && (
+                    <div className="tg-teambox">
+                        <label>Team target (₹)<input className="tg-input" type="number" min="0" inputMode="numeric" placeholder="e.g. 3000000" value={teamTarget} onChange={(e) => setTeamTarget(e.target.value)} /></label>
+                        {person.team && <small>Team of {person.team.members}: {money(person.team.achieved)} of {money(person.team.target)} ({person.team.percent}%)</small>}
+                    </div>
+                )}
+            </td>
             <td><input className="tg-input" type="number" min="0" inputMode="numeric" placeholder="0" value={target} onChange={(e) => setTarget(e.target.value)} /></td>
             <td><input className="tg-input" type="number" min="0" inputMode="numeric" placeholder="0" value={achieved} onChange={(e) => setAchieved(e.target.value)} /></td>
             <td>{Number(target) > 0 ? `${Math.round((Number(achieved || 0) / Number(target)) * 100)}%` : '—'}</td>
@@ -71,11 +82,12 @@ export default function Targets() {
         }
     }
 
+    const ranked = data ? [...data.people].sort((a, b) => b.achieved - a.achieved || a.name.localeCompare(b.name)).map((p, i) => ({ ...p, rank: p.achieved > 0 ? i + 1 : 0 })) : [];
     const total = data ? data.people.reduce((s, p) => s + p.achieved, 0) : 0;
 
     return (
         <>
-            <Heading title="Targets" sub="Set the monthly target and enter what each person has achieved. The dashboard ranking updates by itself." />
+            <Heading title="Targets" sub="Set targets and enter what each person has achieved. Only you (CEO / HR) see everyone's numbers here; employees see just the top 3 photos on the dashboard. CEO, Co-Founder and HR are not part of the ranking." />
             <div className="card form-grid tg-month">
                 <label>Month<input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} /></label>
                 <label>Company target (₹)<input type="number" min="0" inputMode="numeric" placeholder="e.g. 5000000" value={company} onChange={(e) => setCompany(e.target.value)} /></label>
@@ -86,10 +98,10 @@ export default function Targets() {
             <div className="card table-card">
                 <div className="table-scroll">
                     <table>
-                        <thead><tr><th>Photo</th><th>Person</th><th>Target (₹)</th><th>Achieved (₹)</th><th>%</th><th /></tr></thead>
+                        <thead><tr><th>Photo</th><th>Rank</th><th>Person</th><th>Target (₹)</th><th>Achieved (₹)</th><th>%</th><th /></tr></thead>
                         <tbody>
-                            {data?.people.map((p) => <Row key={`${month}-${p._id}`} person={p} month={month} onChanged={load} />)}
-                            {data && data.people.length === 0 && <tr><td colSpan="6"><Empty text="No employees yet" /></td></tr>}
+                            {ranked.map((p) => <Row key={`${month}-${p._id}`} person={p} month={month} onChanged={load} />)}
+                            {data && data.people.length === 0 && <tr><td colSpan="7"><Empty text="No employees yet" /></td></tr>}
                         </tbody>
                     </table>
                 </div>
