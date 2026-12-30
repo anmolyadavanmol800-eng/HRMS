@@ -55,6 +55,7 @@ function FormModal({ title, onClose, onSubmit, submitLabel = 'Save', danger, chi
 export default function HrCases({ role }) {
     const { notify, confirm } = useFeedback();
     const me = JSON.parse(localStorage.getItem('pf_user') || '{}');
+    const myId = me.id || me._id; // the saved login has `id`
     const canDecide = DECIDERS.includes(role);
     const canRaise = RAISERS.includes(role);
     const tabs = TABS.filter((t) => !t.roles || t.roles.includes(role));
@@ -69,7 +70,7 @@ export default function HrCases({ role }) {
     useEffect(() => {
         load();
         if (canRaise) {
-            api.get('/employees').then((r) => setPeople(r.data.filter((p) => p.active !== false && p.role !== 'SUPER_ADMIN' && p._id !== me._id))).catch(() => { });
+            api.get('/employees').then((r) => setPeople(r.data.filter((p) => p.active !== false && p.role !== 'SUPER_ADMIN' && p._id !== myId))).catch(() => { });
         }
     }, []);
 
@@ -110,7 +111,7 @@ export default function HrCases({ role }) {
 
     const who = (r) => (
         <>
-            <b>{r.employee?.name || '-'}</b>
+            <b>{r.employee?.name || 'Removed employee'}</b>
             <small className="muted" style={{ display: 'block' }}>{[r.employee?.employeeId, r.employee?.department].filter(Boolean).join(' · ')}</small>
         </>
     );
@@ -155,10 +156,11 @@ export default function HrCases({ role }) {
                                         <td><Badge value={r.status} /></td>
                                         <td>{r.decidedBy?.name || '-'}{r.decisionNote && <small className="muted" style={{ display: 'block' }}>{r.decisionNote}</small>}</td>
                                         <td className="actions">
-                                            {r.status === 'PENDING' && r.employee?._id === me._id && <button className="tiny-btn" onClick={() => withdraw(r)}>Withdraw</button>}
-                                            {r.status === 'PENDING' && canDecide && r.employee?._id !== me._id && (
+                                            {r.status === 'PENDING' && r.employee?._id && r.employee._id === myId && <button className="tiny-btn" onClick={() => withdraw(r)}>Withdraw</button>}
+                                            {r.status === 'PENDING' && canDecide && r.employee?._id && r.employee._id !== myId && (
                                                 <>
-                                                    <button className="tiny-btn" onClick={() => open('resignDecide', r, { decision: 'APPROVED', lastWorkingDay: r.lastWorkingDay, note: '' })}>Approve / Reject</button>
+                                                    <button className="tiny-btn" onClick={() => open('resignDecide', r, { decision: 'APPROVED', lastWorkingDay: r.lastWorkingDay, note: '' })}>Accept</button>
+                                                    <button className="tiny-btn danger" onClick={() => open('resignDecide', r, { decision: 'REJECTED', lastWorkingDay: r.lastWorkingDay, note: '' })}>Decline</button>
                                                 </>
                                             )}
                                             {delBtn(r)}
@@ -243,9 +245,9 @@ export default function HrCases({ role }) {
             )}
 
             {dialog?.kind === 'resignDecide' && (
-                <FormModal title={`Resignation: ${dialog.row.employee?.name}`} submitLabel="Save decision" onClose={close}
-                    onSubmit={() => send('patch', `/hr-cases/${dialog.row._id}/resignation-decision`, form, form.decision === 'APPROVED' ? 'Resignation approved' : 'Resignation rejected')}>
-                    <SelectField label="Decision" value={form.decision} onChange={set('decision')} options={[{ value: 'APPROVED', label: 'Approve' }, { value: 'REJECTED', label: 'Reject' }]} />
+                <FormModal title={`Resignation: ${dialog.row.employee?.name}`} submitLabel="Confirm" onClose={close}
+                    onSubmit={() => send('patch', `/hr-cases/${dialog.row._id}/resignation-decision`, form, form.decision === 'APPROVED' ? 'Resignation accepted' : 'Resignation declined')}>
+                    <SelectField label="Decision" value={form.decision} onChange={set('decision')} options={[{ value: 'APPROVED', label: 'Accept' }, { value: 'REJECTED', label: 'Decline' }]} />
                     {form.decision === 'APPROVED' && <Field label="Last working day" type="date" required value={form.lastWorkingDay} onChange={set('lastWorkingDay')} />}
                     <Text label="Note (optional)" value={form.note} onChange={set('note')} rows={2} />
                 </FormModal>
